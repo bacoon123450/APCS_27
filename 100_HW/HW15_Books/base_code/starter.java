@@ -30,8 +30,39 @@ class starter {
 			System.out.println("7. Most common word (common)");
 			String choice = sc.nextLine();
 			System.out.println();
+			if(choice.equals("file")||choice.equals("File")){
+				System.out.println(textFile);
+			}
+			else if(choice.equals("print")||choice.equals("Print")){
+				printsArray(arr);
+			}
+			else if(choice.equals("printback")||choice.equals("Printback")){
+				printsArrayBack(arr);
+			}
+			else if(choice.equals("printnum")||choice.equals("Printnum")){
+				System.out.println("How many words");
+				int x = sc.nextInt();
+				printsNumber(arr,x);
+			}
+			else if(choice.equals("change")||choice.equals("Change")){
+				System.out.println("What .txt file do you want");
+				String y = sc.nextLine();
+				arr = fillArray(y);
 
-			// Your code goes here.
+			}		
+			else if(choice.equals("check")||choice.equals("Check")){
+				System.out.println(checksArray(arr, textFile));
+			}
+			else if(choice.equals("common")||choice.equals("Common")){
+				System.out.println(mostCommon(arr));
+
+			}
+			else{
+				break;
+			}
+			
+
+
 
 			System.out.println("----------");
 		}
@@ -42,6 +73,9 @@ class starter {
 		The printsArray method prints the entire array given.
 	*/
 	public static void printsArray(String[] arr){
+		for(int i = 0; i < arr.length; i++){
+			System.out.print(" " + arr[i]);
+		}
 
 	}
 
@@ -50,6 +84,9 @@ class starter {
 		The printsArrayBack method prints the entire array given in opposite order.
 	*/
 	public static void printsArrayBack(String[] arr){
+		for(int i = arr.length-1; i >= 0; i--){
+			System.out.print(arr[i]+" ");
+		}
 
 	}
 
@@ -60,6 +97,15 @@ class starter {
 			This should immediately end the method.
 	*/
 	public static void printsNumber(String[] arr, int num){
+		int x = arr.length;
+		if(num > x){
+			System.out.println("Too many words try again");
+		}
+		else{
+			for(int i =0; i < num; i++){
+				System.out.print(arr[i]+" ");
+			}
+		}
 
 	}
 
@@ -70,8 +116,14 @@ class starter {
 		The count is returned to the call.
 	*/
 	public static int checksArray(String[] arr, String check){
+		int d = 0; 
+		for(int i = 0; i > arr.length; i++){
+			if(arr[i].equals(check)){
+				d++;
+			}
+		}
 
-		return 0;	// Dummy value, delete when needed.
+		return d;	
 	}
 
 
@@ -82,8 +134,26 @@ class starter {
 		Do this one last!
 	*/
 	public static String mostCommon(String[] arr){
+		int d = 0; 
+		for(int i = 0; i > arr.length; i++){
+			int z = 0;
+			String zeep = arr[i];
+			 
+			for(int m = 0; m > arr.length; m++){
+				if(arr[m].equals(arr[m])){
+					z++;
+				}
 
-		return "";	// Dummy value, delete when needed.
+			}
+		
+
+			if(z > d){
+				d++;
+			}
+		}
+
+
+		return arr[d];	// Dummy value, delete when needed.
 	}
 
 

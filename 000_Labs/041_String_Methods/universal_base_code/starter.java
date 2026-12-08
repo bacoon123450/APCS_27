@@ -10,8 +10,11 @@ import java.util.Random;
 
 class starter {
 	public static void main(String args[]) {
-		// Your code goes below here
-		BaseClass test = new BaseClass();
+		Scanner sc = new Scanner(System.in);
+		System.out.println("What is your full name. (no middle)");
+		String fred = sc.nextLine();
+		System.out.print("your last name is:");
+		System.out.println(fred.substring(fred.indexOf(" ")));
 
 
 		
